@@ -1,0 +1,9 @@
+node_modules/
+pgdata/
+postgres-data/
+.env.local
+backend/.env
+dist/
+frontend/dist/
+*.log
+*.pem

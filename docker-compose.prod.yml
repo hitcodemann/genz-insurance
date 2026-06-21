@@ -1,0 +1,17 @@
+# Production overrides for AWS EC2 deployment
+# Usage: docker compose -f docker-compose.yml -f docker-compose.prod.yml up --build -d
+
+services:
+  postgres:
+    environment:
+      POSTGRES_PASSWORD: genz_prod_change_me_2026
+
+  backend:
+    environment:
+      JWT_SECRET: genz-insurance-change-this-secret-in-production-2026
+      FRONTEND_URL: http://52.207.81.7:5173
+      DATABASE_URL: postgresql://genz_user:genz_prod_change_me_2026@postgres:5432/genz_insurance
+
+  frontend:
+    ports:
+      - "5173:80"
